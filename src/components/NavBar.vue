@@ -1,43 +1,84 @@
 <template>
 	<header class="site-header">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 		<div class="top-line" />
-		<nav class="navbar">
-			<div class="brand">
-				<img :src="logo" alt="Sevee logo" class="logo" />
+		<nav class="navbar navbar-expand-lg">
+			<div class="container-fluid">
+				<div class="brand">
+					<img :src="logo" alt="Sevee logo" class="logo" />
+				</div>
+				
+				<!-- Botón hamburguesa para móviles -->
+				<button 
+					class="navbar-toggler" 
+					type="button" 
+					data-bs-toggle="collapse" 
+					data-bs-target="#navbarNav" 
+					aria-controls="navbarNav" 
+					aria-expanded="false" 
+					aria-label="Toggle navigation"
+				>
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				
+				<!-- Menú colapsable -->
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<ul class="navbar-nav ms-auto nav-items">
+						<li class="nav-item">
+							<router-link to="/" :class="{ active: isActiveExact('/') }">Inicio</router-link>
+						</li>
+						
+						<!-- Votantes Nacionales con dropdown -->
+						<li class="nav-item dropdown has-dropdown" :class="{ open: isActivePrefix('/votantes-nacionales') }">
+							<router-link 
+								to="/votantes-nacionales" 
+								:class="['dropdown-toggle', { active: isActivePrefix('/votantes-nacionales') }]"
+								role="button"
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+							>
+								Votantes Nacionales
+							</router-link>
+							<ul class="dropdown-menu">
+								<li v-for="year in nacionalesYears" :key="year">
+									<router-link 
+										class="dropdown-item" 
+										:to="`/votantes-nacionales/${year}`"
+									>
+										Votantes Nacionales {{ year }}
+									</router-link>
+								</li>
+							</ul>
+						</li>
+						
+						<!-- Votantes Extranjeros con dropdown -->
+						<li class="nav-item dropdown has-dropdown" :class="{ open: isActivePrefix('/votantes-extranjeros') }">
+							<router-link 
+								to="/votantes-extranjeros" 
+								:class="['dropdown-toggle', { active: isActivePrefix('/votantes-extranjeros') }]"
+								role="button"
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+							>
+								Votantes Extranjeros
+							</router-link>
+							<ul class="dropdown-menu">
+								<li v-for="year in extranjerosYears" :key="year">
+									<router-link 
+										class="dropdown-item" 
+										:to="`/votantes-extranjeros/${year}`"
+									>
+										Votantes Extranjero {{ year }}
+									</router-link>
+								</li>
+							</ul>
+						</li>
+						
+						<li class="nav-item">
+							<router-link to="/about">Acerca De</router-link>
+						</li>
+					</ul>
+				</div>
 			</div>
-			<ul class="nav-items">
-				<li class="nav-item">
-					<router-link to="/" :class="{ active: isActiveExact('/') }">Inicio</router-link>
-				</li>
-				<li class="nav-item has-dropdown" :class="{ open: isActivePrefix('/votantes-nacionales') }">
-					<router-link to="/votantes-nacionales" :class="{ active: isActivePrefix('/votantes-nacionales') }">Votantes Nacionales</router-link>
-					<ul class="dropdown">
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/1992">Votantes Nacionales 1992</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/1996">Votantes Nacionales 1996</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/1998">Votantes Nacionales 1998</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/2009">Votantes Nacionales 2009</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/2013">Votantes Nacionales 2013</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/2017">Votantes Nacionales 2017</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/2021">Votantes Nacionales 2021</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-nacionales/2023">Votantes Nacionales 2023</router-link></li>
-					</ul>
-				</li>
-				<li class="nav-item has-dropdown" :class="{ open: isActivePrefix('/votantes-extranjeros') }">
-					<router-link to="/votantes-extranjeros" :class="{ active: isActivePrefix('/votantes-extranjeros') }">Votantes Extranjeros</router-link>
-					<ul class="dropdown">
-						<li class="dropdown-item"><router-link to="/votantes-extranjeros/2009">Votantes Extranjero 2009</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-extranjeros/2013">Votantes Extranjero 2013</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-extranjeros/2017">Votantes Extranjero 2017</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-extranjeros/2021">Votantes Extranjero 2021</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-extranjeros/2023">Votantes Extranjero 2023</router-link></li>
-						<li class="dropdown-item"><router-link to="/votantes-extranjeros/2025">Votantes Extranjero 2025</router-link></li>
-					</ul>
-				</li>
-				<li class="nav-item">
-					<router-link to="/about">Acerca De</router-link>
-				</li>
-			</ul>
 		</nav>
 		<div class="bottom-line" />
 	</header>
@@ -48,7 +89,9 @@ export default {
 	name: 'NavBar',
 	data() {
 		return {
-			logo: require('../assets/Sevee_NavBar.svg')
+			logo: require('../assets/Sevee_NavBar.svg'),
+			nacionalesYears: [1992, 1996, 1998, 2009, 2013, 2017, 2021, 2023],
+			extranjerosYears: [2009, 2013, 2017, 2021, 2023, 2025]
 		}
 	},
 	methods: {
@@ -74,92 +117,169 @@ export default {
 	height: 2px;
 	background: #cfcfcf;
 }
+
 .navbar {
-	display: flex;
-	align-items: center;
-	justify-content: flex-start;
 	padding: 14px 32px;
 }
+
 .brand {
-	position: static;
 	margin-right: auto;
 }
+
 .logo {
 	height: 36px;
 	width: auto;
 }
+
+/* Estilos para el botón hamburguesa */
+.navbar-toggler {
+	border: 1px solid #1f5fb0;
+	padding: 0.5rem;
+}
+
+.navbar-toggler:focus {
+	box-shadow: 0 0 0 0.2rem rgba(245, 166, 35, 0.5); /* Focus amarillo */
+	border-color: #f5a623;
+}
+
+.navbar-toggler-icon {
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(31, 95, 176, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Items de navegación */
 .nav-items {
 	list-style: none;
 	display: flex;
-	gap: 42px;
+	gap: 25px;
 	margin: 0;
 	padding: 0;
-	margin-left: auto;
+	align-items: center;
 }
+
 .nav-item a {
 	text-decoration: none;
-	color: #1f5fb0; /* default link blue */
+	color: #1f5fb0;
 	font-weight: 600;
+	display: block;
+	padding: 0.5rem 1rem;
 }
+
 .nav-item a.active,
-.nav-item a.router-link-active,
-.dropdown-item a.router-link-active {
-	color: #f5a623; /* active orange */
-}
-.nav-item a:hover,
-.dropdown-item a:hover {
+.nav-item a.router-link-active {
 	color: #f5a623;
+}
+
+.nav-item a:hover {
+	color: #f5a623;
+}
+
+.nav-item a:focus {
+	outline: 2px solid #f5a623; /* Focus amarillo */
+	outline-offset: 2px;
+}
+
+/* Dropdown styles */
+.dropdown-toggle::after {
+	display: none; /* Ocultar la flecha por defecto de Bootstrap */
+}
+
+.dropdown-menu {
+	border: 1px solid #e7e7e7;
+	box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+	padding: 8px 0;
+	min-width: 260px;
+	margin-top: 0;
+	left: 50% !important;
+	transform: translateX(-50%) !important;
+	right: auto !important;
+}
+
+.dropdown-item {
+	padding: 12px 16px;
+	color: #1f5fb0;
+	font-weight: 600;
+	white-space: normal;
+	text-align: left;
+}
+
+.dropdown-item:hover {
+	background-color: #f5f8ff;
+	color: #f5a623;
+}
+
+.dropdown-item:focus {
+	background-color: #f5f8ff;
+	color: #f5a623;
+	outline: 2px solid #f5a623; /* Focus amarillo */
+	outline-offset: -2px;
+}
+
+.dropdown-item.router-link-active {
+	color: #f5a623;
+	background-color: #f5f8ff;
 }
 
 .has-dropdown.open > a {
 	color: #f5a623;
 }
 
-/* Dropdown */
-.has-dropdown {
-	position: relative;
-}
-.dropdown {
-	position: absolute;
-	top: 32px;
-	left: -12px;
-	display: none;
-	flex-direction: column;
-	background: #fff;
-	box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-	border: 1px solid #e7e7e7;
-	padding: 8px 0;
-	width: 260px;
-	z-index: 1000;
-}
-.dropdown-item {
-	list-style: none;
-}
-.dropdown-item a {
-	display: block;
-	padding: 12px 16px;
-	color: #1f5fb0;
-}
-.dropdown-item a:hover {
-	background: #f5f8ff;
-}
-.has-dropdown:hover .dropdown {
-	display: flex;
+/* Responsive para móviles */
+@media (max-width: 991px) {
+	.navbar {
+		padding: 14px 16px;
+	}
+	
+	.nav-items {
+		flex-direction: column;
+		gap: 0;
+		width: 100%;
+		padding: 1rem 0;
+	}
+	
+	.nav-item {
+		width: 100%;
+	}
+	
+	.nav-item a {
+		padding: 0.75rem 1rem;
+	}
+	
+	.dropdown-menu {
+		position: static !important;
+		transform: none !important;
+		box-shadow: none;
+		border: none;
+		border-top: 2px solid #f5a623;
+		padding: 0;
+		margin: 0;
+		background-color: #f8f9fa;
+		left: auto !important;
+		text-align: center;
+	}
+	
+	.dropdown-item {
+		padding: 0.75rem 1rem;
+		text-align: center;
+	}
 }
 
-/* make sure brand and items align nicely on small widths */
-@media (max-width: 640px) {
-	.navbar {
-		justify-content: space-between;
+/* Estilos para tablet y desktop */
+@media (min-width: 992px) {
+	.navbar-collapse {
+		justify-content: flex-end;
 	}
-	.nav-items {
-		gap: 14px;
+	
+	.dropdown:hover .dropdown-menu {
+		display: block;
 	}
-	.brand {
-		position: static;
+	
+	.nav-item.dropdown:hover .dropdown-menu {
+		display: block;
 	}
-	.dropdown {
-		left: 0;
+	
+	.dropdown-menu {
+		left: 50% !important;
+		transform: translateX(-50%) !important;
 	}
 }
 </style>
