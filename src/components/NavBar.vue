@@ -120,6 +120,8 @@ export default {
 
 .navbar {
 	padding: 14px 32px;
+	background-color: #fff;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
 .brand {
@@ -133,17 +135,17 @@ export default {
 
 /* Estilos para el botón hamburguesa */
 .navbar-toggler {
-	border: 1px solid #1f5fb0;
+	border: 1px solid var(--color-primary);
 	padding: 0.5rem;
 }
 
 .navbar-toggler:focus {
-	box-shadow: 0 0 0 0.2rem rgba(245, 166, 35, 0.5); /* Focus amarillo */
-	border-color: #f5a623;
+	box-shadow: 0 0 0 0.2rem rgba(247, 140, 14, 0.5);
+	border-color: var(--color-accent);
 }
 
 .navbar-toggler-icon {
-	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(31, 95, 176, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(36, 108, 182, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
 /* Items de navegación */
@@ -154,27 +156,30 @@ export default {
 	margin: 0;
 	padding: 0;
 	align-items: center;
+	font-family: var(--font-body);
 }
 
 .nav-item a {
 	text-decoration: none;
-	color: #1f5fb0;
+	color: var(--color-primary);
 	font-weight: 600;
 	display: block;
 	padding: 0.5rem 1rem;
+	font-family: var(--font-body);
+	transition: color 0.3s ease;
 }
 
 .nav-item a.active,
 .nav-item a.router-link-active {
-	color: #f5a623;
+	color: var(--color-accent);
 }
 
 .nav-item a:hover {
-	color: #f5a623;
+	color: var(--color-accent);
 }
 
 .nav-item a:focus {
-	outline: 2px solid #f5a623; /* Focus amarillo */
+	outline: 2px solid var(--color-accent);
 	outline-offset: 2px;
 }
 
@@ -192,35 +197,37 @@ export default {
 	left: 50% !important;
 	transform: translateX(-50%) !important;
 	right: auto !important;
+	font-family: var(--font-body);
 }
 
 .dropdown-item {
 	padding: 12px 16px;
-	color: #1f5fb0;
+	color: var(--color-primary);
 	font-weight: 600;
 	white-space: normal;
 	text-align: left;
+	font-family: var(--font-body);
 }
 
 .dropdown-item:hover {
-	background-color: #f5f8ff;
-	color: #f5a623;
+	background-color: var(--bg-soft);
+	color: var(--color-accent);
 }
 
 .dropdown-item:focus {
-	background-color: #f5f8ff;
-	color: #f5a623;
-	outline: 2px solid #f5a623; /* Focus amarillo */
+	background-color: var(--bg-soft);
+	color: var(--color-accent);
+	outline: 2px solid var(--color-accent);
 	outline-offset: -2px;
 }
 
 .dropdown-item.router-link-active {
-	color: #f5a623;
-	background-color: #f5f8ff;
+	color: var(--color-accent);
+	background-color: var(--bg-soft);
 }
 
 .has-dropdown.open > a {
-	color: #f5a623;
+	color: var(--color-accent);
 }
 
 /* Responsive para móviles */
